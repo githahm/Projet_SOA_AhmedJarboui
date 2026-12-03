@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Document volontairement INVALIDE : sert à montrer que le XSD détecte les erreurs -->
+<reseauDonSang region="Sud" dateExport="2026-11-29">
+    <centres>
+        <centre id="C1">
+            <nom>CRTS Sfax</nom>
+            <ville>Sfax</ville>
+        </centre>
+    </centres>
+    <donneurs>
+        <!-- CIN de 7 chiffres, groupe "C+" inexistant, poids 42 kg < 50 -->
+        <donneur id="D1" cin="1234567">
+            <nom>Test</nom>
+            <prenom>Erreur</prenom>
+            <dateNaissance>1995-03-14</dateNaissance>
+            <sexe>M</sexe>
+            <groupeSanguin>C+</groupeSanguin>
+            <poids>42</poids>
+            <ville>Sfax</ville>
+        </donneur>
+    </donneurs>
+    <dons>
+        <!-- référence vers un donneur D9 qui n'existe pas, volume 900 ml hors limites -->
+        <don id="DN1" donneur="D9" centre="C1">
+            <date>2026-11-09</date>
+            <type>SANG_TOTAL</type>
+            <volumeMl>900</volumeMl>
+        </don>
+    </dons>
+    <demandes/>
+</reseauDonSang>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Schéma du réseau de don de sang.
+    Il valide la structure (séquences, cardinalités, attributs obligatoires),
+    les valeurs (types simples avec restrictions) et l'intégrité référentielle (xs:key / xs:keyref).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- ===================== Types simples (restrictions) ===================== -->
+
+    <xs:simpleType name="GroupeSanguinType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="A+"/>
+            <xs:enumeration value="A-"/>
+            <xs:enumeration value="B+"/>
+            <xs:enumeration value="B-"/>
+            <xs:enumeration value="AB+"/>
+            <xs:enumeration value="AB-"/>
+            <xs:enumeration value="O+"/>
+            <xs:enumeration value="O-"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Carte d'identité nationale tunisienne : 8 chiffres -->
+    <xs:simpleType name="CinType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{8}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Téléphone tunisien : 8 chiffres, commence par 2 à 9 -->
+    <xs:simpleType name="TelephoneType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[2-9]\d{7}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SexeType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="M"/>
+            <xs:enumeration value="F"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Poids en kg, une décimale, minimum 50 kg pour être inscrit comme donneur -->
+    <xs:simpleType name="PoidsType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="50"/>
+            <xs:maxInclusive value="250"/>
+            <xs:fractionDigits value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TypeDonType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SANG_TOTAL"/>
+            <xs:enumeration value="PLASMA"/>
+            <xs:enumeration value="PLAQUETTES"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="VolumeType">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:minInclusive value="200"/>
+            <xs:maxInclusive value="650"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NiveauUrgenceType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="CRITIQUE"/>
+            <xs:enumeration value="HAUTE"/>
+            <xs:enumeration value="NORMALE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="StatutDemandeType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="OUVERTE"/>
+            <xs:enumeration value="SATISFAITE"/>
+            <xs:enumeration value="ANNULEE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NbPochesType">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TexteCourtType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="100"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===================== Types complexes ===================== -->
+
+    <xs:complexType name="CentreType">
+        <xs:sequence>
+            <xs:element name="nom" type="TexteCourtType"/>
+            <xs:element name="ville" type="TexteCourtType"/>
+            <xs:element name="adresse" type="xs:string" minOccurs="0"/>
+            <xs:element name="telephone" type="TelephoneType" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="DonneurType">
+        <xs:sequence>
+            <xs:element name="nom" type="TexteCourtType"/>
+            <xs:element name="prenom" type="TexteCourtType"/>
+            <xs:element name="dateNaissance" type="xs:date"/>
+            <xs:element name="sexe" type="SexeType"/>
+            <xs:element name="groupeSanguin" type="GroupeSanguinType"/>
+            <xs:element name="poids" type="PoidsType"/>
+            <xs:element name="telephone" type="TelephoneType" minOccurs="0"/>
+            <xs:element name="ville" type="TexteCourtType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="cin" type="CinType" use="required"/>
+        <xs:attribute name="actif" type="xs:boolean" default="true"/>
+    </xs:complexType>
+
+    <xs:complexType name="DonType">
+        <xs:sequence>
+            <xs:element name="date" type="xs:date"/>
+            <xs:element name="type" type="TypeDonType"/>
+            <xs:element name="volumeMl" type="VolumeType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="donneur" type="xs:IDREF" use="required"/>
+        <xs:attribute name="centre" type="xs:IDREF" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="DemandeType">
+        <xs:sequence>
+            <xs:element name="hopital" type="TexteCourtType"/>
+            <xs:element name="ville" type="TexteCourtType"/>
+            <xs:element name="groupeSanguin" type="GroupeSanguinType"/>
+            <xs:element name="nbPoches" type="NbPochesType"/>
+            <xs:element name="date" type="xs:date"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="niveau" type="NiveauUrgenceType" use="required"/>
+        <xs:attribute name="statut" type="StatutDemandeType" default="OUVERTE"/>
+    </xs:complexType>
+
+    <!-- ===================== Élément racine ===================== -->
+
+    <xs:element name="reseauDonSang">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="centres">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="centre" type="CentreType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="donneurs">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="donneur" type="DonneurType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="dons">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="don" type="DonType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="demandes">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="demande" type="DemandeType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="region" type="xs:string" use="required"/>
+            <xs:attribute name="dateExport" type="xs:date" use="required"/>
+        </xs:complexType>
+
+        <!-- Intégrité : CIN unique, et chaque don référence un donneur / centre existant -->
+        <xs:unique name="cinUnique">
+            <xs:selector xpath="donneurs/donneur"/>
+            <xs:field xpath="@cin"/>
+        </xs:unique>
+        <xs:key name="cleDonneur">
+            <xs:selector xpath="donneurs/donneur"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="cleCentre">
+            <xs:selector xpath="centres/centre"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:keyref name="refDonneur" refer="cleDonneur">
+            <xs:selector xpath="dons/don"/>
+            <xs:field xpath="@donneur"/>
+        </xs:keyref>
+        <xs:keyref name="refCentre" refer="cleCentre">
+            <xs:selector xpath="dons/don"/>
+            <xs:field xpath="@centre"/>
+        </xs:keyref>
+    </xs:element>
+</xs:schema>

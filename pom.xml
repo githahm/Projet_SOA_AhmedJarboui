@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        DonSang : réseau de don de sang (mini-projet SOA - LSI3, FSS)
+        Projet parent multi-modules :
+          - donsang-core   : modèle (entités JPA), accès aux données (DAO), couche métier
+          - donsang-xml    : XML + XSD + XPath (JAXP)
+          - donsang-soap   : service SOAP (Jakarta XML Web Services + JAXB)
+          - donsang-rest   : API REST CRUD (JAX-RS / Jersey) déployée sur Tomcat 10
+          - donsang-client : interface graphique JavaFX (consomme SOAP et REST)
+    -->
+    <groupId>tn.fss.donsang</groupId>
+    <artifactId>donsang-parent</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>DonSang - Parent</name>
+
+    <modules>
+        <module>donsang-core</module>
+        <module>donsang-xml</module>
+        <module>donsang-soap</module>
+        <module>donsang-rest</module>
+        <module>donsang-client</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <hibernate.version>6.6.4.Final</hibernate.version>
+        <mysql.version>9.1.0</mysql.version>
+        <jaxws.version>4.0.3</jaxws.version>
+        <jaxb.version>4.0.5</jaxb.version>
+        <jersey.version>3.1.9</jersey.version>
+        <jackson.version>2.18.2</jackson.version>
+        <javafx.version>21.0.5</javafx.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>tn.fss.donsang</groupId>
+                <artifactId>donsang-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- JPA / Hibernate / MySQL -->
+            <dependency>
+                <groupId>org.hibernate.orm</groupId>
+                <artifactId>hibernate-core</artifactId>
+                <version>${hibernate.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
+                <version>${mysql.version}</version>
+            </dependency>
+
+            <!-- SOAP : Jakarta XML Web Services + JAXB -->
+            <dependency>
+                <groupId>jakarta.xml.ws</groupId>
+                <artifactId>jakarta.xml.ws-api</artifactId>
+                <version>4.0.2</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.jws</groupId>
+                <artifactId>jakarta.jws-api</artifactId>
+                <version>3.0.0</version>
+            </dependency>
+            <dependency>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-rt</artifactId>
+                <version>${jaxws.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.xml.bind</groupId>
+                <artifactId>jakarta.xml.bind-api</artifactId>
+                <version>4.0.2</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-runtime</artifactId>
+                <version>${jaxb.version}</version>
+            </dependency>
+
+            <!-- JSON -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.datatype</groupId>
+                <artifactId>jackson-datatype-jsr310</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>exec-maven-plugin</artifactId>
+                    <version>3.5.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

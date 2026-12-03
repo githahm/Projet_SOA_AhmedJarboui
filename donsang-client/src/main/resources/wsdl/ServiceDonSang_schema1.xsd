@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.3 git-revision#a57c222. --><xs:schema xmlns:tns="http://soap.donsang.fss.tn/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.donsang.fss.tn/">
+
+<xs:element name="DonSangFault" nillable="true" type="tns:faultInfo"></xs:element>
+
+<xs:element name="attestationDon" type="tns:attestationDon"></xs:element>
+
+<xs:element name="calculerProchaineDateDon" type="tns:calculerProchaineDateDon"></xs:element>
+
+<xs:element name="calculerProchaineDateDonResponse" type="tns:calculerProchaineDateDonResponse"></xs:element>
+
+<xs:element name="genererAttestationDon" type="tns:genererAttestationDon"></xs:element>
+
+<xs:element name="genererAttestationDonResponse" type="tns:genererAttestationDonResponse"></xs:element>
+
+<xs:element name="trouverDonneursCompatibles" type="tns:trouverDonneursCompatibles"></xs:element>
+
+<xs:element name="trouverDonneursCompatiblesResponse" type="tns:trouverDonneursCompatiblesResponse"></xs:element>
+
+<xs:element name="verifierCompatibilite" type="tns:verifierCompatibilite"></xs:element>
+
+<xs:element name="verifierCompatibiliteResponse" type="tns:verifierCompatibiliteResponse"></xs:element>
+
+<xs:element name="verifierEligibilite" type="tns:verifierEligibilite"></xs:element>
+
+<xs:element name="verifierEligibiliteResponse" type="tns:verifierEligibiliteResponse"></xs:element>
+
+<xs:complexType name="calculerProchaineDateDon">
+<xs:sequence>
+<xs:element name="cin" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="typeDon" type="tns:typeDon" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="calculerProchaineDateDonResponse">
+<xs:sequence>
+<xs:element name="prochainDon" type="tns:prochainDon" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="prochainDon">
+<xs:sequence>
+<xs:element name="cin" type="xs:string"></xs:element>
+<xs:element name="typeDon" type="tns:typeDon"></xs:element>
+<xs:element name="dateDernierDon" type="xs:date" minOccurs="0"></xs:element>
+<xs:element name="prochaineDate" type="xs:date" minOccurs="0"></xs:element>
+<xs:element name="joursRestants" type="xs:long"></xs:element>
+<xs:element name="message" type="xs:string"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="faultInfo">
+<xs:sequence>
+<xs:element name="code" type="xs:string"></xs:element>
+<xs:element name="message" type="xs:string"></xs:element>
+<xs:element name="detail" type="xs:string" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="verifierEligibilite">
+<xs:sequence>
+<xs:element name="cin" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="typeDon" type="tns:typeDon" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="verifierEligibiliteResponse">
+<xs:sequence>
+<xs:element name="eligibilite" type="tns:eligibilite" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="eligibilite">
+<xs:sequence>
+<xs:element name="cin" type="xs:string"></xs:element>
+<xs:element name="nomComplet" type="xs:string"></xs:element>
+<xs:element name="groupeSanguin" type="xs:string"></xs:element>
+<xs:element name="typeDon" type="tns:typeDon"></xs:element>
+<xs:element name="dateEvaluee" type="xs:date"></xs:element>
+<xs:element name="eligible" type="xs:boolean"></xs:element>
+<xs:element name="motifs" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="motif" type="xs:string" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="prochaineDatePossible" type="xs:date" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="trouverDonneursCompatibles">
+<xs:sequence>
+<xs:element name="groupeReceveur" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="ville" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="trouverDonneursCompatiblesResponse">
+<xs:sequence>
+<xs:element name="donneur" type="tns:donneurInfo" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="donneurInfo">
+<xs:sequence>
+<xs:element name="cin" type="xs:string"></xs:element>
+<xs:element name="nom" type="xs:string"></xs:element>
+<xs:element name="prenom" type="xs:string"></xs:element>
+<xs:element name="groupeSanguin" type="xs:string"></xs:element>
+<xs:element name="ville" type="xs:string"></xs:element>
+<xs:element name="telephone" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+<xs:attribute name="id" type="xs:long" use="required"></xs:attribute>
+</xs:complexType>
+
+<xs:complexType name="genererAttestationDon">
+<xs:sequence>
+<xs:element name="idDon" type="xs:long"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="genererAttestationDonResponse">
+<xs:sequence>
+<xs:element name="attestation" type="tns:attestationDon" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="attestationDon">
+<xs:sequence>
+<xs:element name="donneur" type="xs:string"></xs:element>
+<xs:element name="cin" type="xs:string"></xs:element>
+<xs:element name="groupeSanguin" type="xs:string"></xs:element>
+<xs:element name="centre" type="xs:string"></xs:element>
+<xs:element name="villeCentre" type="xs:string"></xs:element>
+<xs:element name="dateDon" type="xs:date"></xs:element>
+<xs:element name="typeDon" type="tns:typeDon"></xs:element>
+<xs:element name="volumeMl" type="xs:int"></xs:element>
+<xs:element name="dateEmission" type="xs:date"></xs:element>
+<xs:element name="message" type="xs:string"></xs:element>
+</xs:sequence>
+<xs:attribute name="numero" type="xs:string" use="required"></xs:attribute>
+</xs:complexType>
+
+<xs:complexType name="verifierCompatibilite">
+<xs:sequence>
+<xs:element name="groupeDonneur" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="groupeReceveur" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="verifierCompatibiliteResponse">
+<xs:sequence>
+<xs:element name="compatibilite" type="tns:compatibilite" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="compatibilite">
+<xs:sequence>
+<xs:element name="groupeDonneur" type="xs:string"></xs:element>
+<xs:element name="groupeReceveur" type="xs:string"></xs:element>
+<xs:element name="compatible" type="xs:boolean"></xs:element>
+<xs:element name="explication" type="xs:string"></xs:element>
+<xs:element name="groupesDonneursAcceptes" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="groupe" type="xs:string" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:simpleType name="typeDon">
+<xs:restriction base="xs:string">
+<xs:enumeration value="SANG_TOTAL"></xs:enumeration>
+<xs:enumeration value="PLASMA"></xs:enumeration>
+<xs:enumeration value="PLAQUETTES"></xs:enumeration>
+</xs:restriction>
+</xs:simpleType>
+</xs:schema>

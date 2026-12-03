@@ -1,0 +1,21 @@
+# Dossiers générés (à ne pas versionner, cf. consignes du mini-projet)
+target/
+**/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+out/
+
+# Divers
+*.log
+.DS_Store
+Thumbs.db
+
+# Fichiers de verrouillage Office
+~$*
+
+# Documents personnels (énoncés du cours, présentation) : hors dépôt
+/*.pdf
+docs/

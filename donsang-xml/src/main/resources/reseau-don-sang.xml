@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Export du réseau de don de sang de la région Sud (données fictives) -->
+<reseauDonSang region="Sud" dateExport="2026-11-29"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="reseau-don-sang.xsd">
+
+    <centres>
+        <centre id="C1">
+            <nom>CRTS Sfax - Hôpital Habib Bourguiba</nom>
+            <ville>Sfax</ville>
+            <adresse>Route El Ain km 0.5, Sfax</adresse>
+            <telephone>74241511</telephone>
+        </centre>
+        <centre id="C2">
+            <nom>CNTS Tunis</nom>
+            <ville>Tunis</ville>
+            <adresse>Rue Djebel Lakhdar, Bab Saadoun</adresse>
+            <telephone>71573884</telephone>
+        </centre>
+        <centre id="C3">
+            <nom>Unité mobile Faculté des Sciences</nom>
+            <ville>Sfax</ville>
+        </centre>
+    </centres>
+
+    <donneurs>
+        <donneur id="D1" cin="09876543">
+            <nom>Trabelsi</nom>
+            <prenom>Amine</prenom>
+            <dateNaissance>1995-03-14</dateNaissance>
+            <sexe>M</sexe>
+            <groupeSanguin>O-</groupeSanguin>
+            <poids>78.5</poids>
+            <telephone>98123456</telephone>
+            <ville>Sfax</ville>
+        </donneur>
+        <donneur id="D2" cin="08765432">
+            <nom>Ben Salah</nom>
+            <prenom>Mariem</prenom>
+            <dateNaissance>1999-07-22</dateNaissance>
+            <sexe>F</sexe>
+            <groupeSanguin>A+</groupeSanguin>
+            <poids>61</poids>
+            <telephone>55234567</telephone>
+            <ville>Sfax</ville>
+        </donneur>
+        <donneur id="D3" cin="07654321">
+            <nom>Gharbi</nom>
+            <prenom>Youssef</prenom>
+            <dateNaissance>1988-11-02</dateNaissance>
+            <sexe>M</sexe>
+            <groupeSanguin>B+</groupeSanguin>
+            <poids>85</poids>
+            <ville>Tunis</ville>
+        </donneur>
+        <donneur id="D4" cin="06543210" actif="false">
+            <nom>Jaziri</nom>
+            <prenom>Sarra</prenom>
+            <dateNaissance>2001-01-30</dateNaissance>
+            <sexe>F</sexe>
+            <groupeSanguin>O+</groupeSanguin>
+            <poids>57</poids>
+            <telephone>94456789</telephone>
+            <ville>Sfax</ville>
+        </donneur>
+        <donneur id="D5" cin="01098765">
+            <nom>Frikha</nom>
+            <prenom>Walid</prenom>
+            <dateNaissance>1990-02-11</dateNaissance>
+            <sexe>M</sexe>
+            <groupeSanguin>O-</groupeSanguin>
+            <poids>72</poids>
+            <telephone>21901234</telephone>
+            <ville>Sfax</ville>
+        </donneur>
+        <donneur id="D6" cin="02109876">
+            <nom>Ayadi</nom>
+            <prenom>Nour</prenom>
+            <dateNaissance>2003-12-05</dateNaissance>
+            <sexe>F</sexe>
+            <groupeSanguin>B-</groupeSanguin>
+            <poids>55</poids>
+            <telephone>53890123</telephone>
+            <ville>Tunis</ville>
+        </donneur>
+    </donneurs>
+
+    <dons>
+        <don id="DN1" donneur="D1" centre="C1">
+            <date>2026-11-09</date>
+            <type>SANG_TOTAL</type>
+            <volumeMl>450</volumeMl>
+        </don>
+        <don id="DN2" donneur="D1" centre="C1">
+            <date>2026-08-01</date>
+            <type>SANG_TOTAL</type>
+            <volumeMl>450</volumeMl>
+        </don>
+        <don id="DN3" donneur="D2" centre="C3">
+            <date>2026-08-31</date>
+            <type>SANG_TOTAL</type>
+            <volumeMl>400</volumeMl>
+        </don>
+        <don id="DN4" donneur="D3" centre="C2">
+            <date>2026-11-19</date>
+            <type>PLASMA</type>
+            <volumeMl>600</volumeMl>
+        </don>
+        <don id="DN5" donneur="D5" centre="C3">
+            <date>2026-09-20</date>
+            <type>SANG_TOTAL</type>
+            <volumeMl>450</volumeMl>
+        </don>
+        <don id="DN6" donneur="D4" centre="C1">
+            <date>2026-11-14</date>
+            <type>PLAQUETTES</type>
+            <volumeMl>300</volumeMl>
+        </don>
+    </dons>
+
+    <demandes>
+        <demande id="R1" niveau="CRITIQUE">
+            <hopital>CHU Habib Bourguiba</hopital>
+            <ville>Sfax</ville>
+            <groupeSanguin>O-</groupeSanguin>
+            <nbPoches>4</nbPoches>
+            <date>2026-11-29</date>
+        </demande>
+        <demande id="R2" niveau="HAUTE">
+            <hopital>CHU Hédi Chaker</hopital>
+            <ville>Sfax</ville>
+            <groupeSanguin>A+</groupeSanguin>
+            <nbPoches>2</nbPoches>
+            <date>2026-11-28</date>
+        </demande>
+        <demande id="R3" niveau="NORMALE" statut="SATISFAITE">
+            <hopital>Hôpital Charles Nicolle</hopital>
+            <ville>Tunis</ville>
+            <groupeSanguin>B+</groupeSanguin>
+            <nbPoches>3</nbPoches>
+            <date>2026-11-20</date>
+        </demande>
+    </demandes>
+</reseauDonSang>
